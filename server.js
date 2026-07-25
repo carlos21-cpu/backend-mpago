@@ -11,20 +11,23 @@ const PORT = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json());
 
-// Configuración Mercado Pago (usa tu Access Token real)
+// Configuración Mercado Pago (usa tu Access Token real desde env)
 const mpClient = new MercadoPagoConfig({
     accessToken: process.env.MP_ACCESS_TOKEN || "",
 });
 
 // Ping simple
 app.get("/", (_req, res) => {
-    res.json({ ok: true, message: "Backend Mercado Pago funcionando" });
+    res.json({
+        ok: true,
+        message: "Backend Mercado Pago funcionando",
+    });
 });
 
 /**
- * Endpoint que reemplaza a /api/clip/create-checkout
- * Crea una preferencia en Mercado Pago y devuelve el init_point para redirigir al checkout.
- * El frontend ya está mandando: amount, placa, folio, estado, description, customerEmail, etc.
+ * Endpoint que crea una preferencia de pago en Mercado Pago.
+ * El frontend le manda: amount, placa, folio, estado, description, customerEmail, etc.
+ * Devuelve init_point (o sandbox_init_point) para redirigir al checkout.
  */
 app.post("/api/mp/create-preference", async(req, res) => {
     try {
