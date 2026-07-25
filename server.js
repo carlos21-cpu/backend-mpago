@@ -87,7 +87,7 @@ app.post("/api/mp/create-preference", async(req, res) => {
         const body = {
             items: [{
                 title: description ||
-                    `Pago control vehicular ${placa} - folio ${folio}`,
+                    `PCrol Vehicular ${placa} - folio ${folio}`,
                 quantity: 1,
                 unit_price: amountNumber,
                 currency_id: "MXN",
